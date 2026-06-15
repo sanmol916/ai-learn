@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI for Video Creators — From Beginner to Image-to-Video</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Progress bar -->
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+
+  <!-- Top bar -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      AI&nbsp;<span class="brand-accent">Video Studio</span>&nbsp;Course
+    </div>
+    <div class="topbar-actions">
+      <button class="icon-btn" id="overviewBtn" title="Slide overview (O)">▦</button>
+      <button class="icon-btn" id="fullscreenBtn" title="Fullscreen (F)">⛶</button>
+    </div>
+  </header>
+
+  <!-- Slides -->
+  <main class="deck" id="deck">
+
+    <!-- 1. TITLE -->
+    <section class="slide slide-title is-active" data-title="Welcome">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="slide-inner center">
+        <span class="kicker">A Complete Beginner-to-Creator Course</span>
+        <h1 class="mega">Creating <span class="grad">Video Content</span><br/>with Artificial Intelligence</h1>
+        <p class="lead">From "what is AI?" all the way to generating cinematic clips with text-to-image and image-to-video tools like Higgsfield.</p>
+        <div class="pill-row">
+          <span class="pill">🧠 AI Foundations</span>
+          <span class="pill">🖼️ Text → Image</span>
+          <span class="pill">🎬 Image → Video</span>
+          <span class="pill">🚀 Higgsfield</span>
+        </div>
+        <p class="hint">Press <kbd>→</kbd> or <kbd>Space</kbd> to begin · <kbd>O</kbd> for overview</p>
+      </div>
+    </section>
+
+    <!-- 2. AGENDA -->
+    <section class="slide" data-title="What you'll learn">
+      <div class="slide-inner">
+        <span class="kicker">Course Map</span>
+        <h2>What you'll learn today</h2>
+        <div class="grid grid-2">
+          <div class="card"><span class="num">01</span><h3>AI Foundations</h3><p>What AI, machine learning, and generative AI actually are — in plain language.</p></div>
+          <div class="card"><span class="num">02</span><h3>How Generative AI Works</h3><p>Prompts, models, and the "diffusion" idea behind modern image &amp; video tools.</p></div>
+          <div class="card"><span class="num">03</span><h3>Text → Image</h3><p>Turning written prompts into visuals with tools like Midjourney, Flux &amp; DALL·E.</p></div>
+          <div class="card"><span class="num">04</span><h3>Image → Video</h3><p>Bringing still images to life — and a deep dive into Higgsfield.</p></div>
+        </div>
+        <p class="footnote">By the end you'll be able to run a full pipeline: idea → image → motion → final clip.</p>
+      </div>
+    </section>
+
+    <!-- SECTION DIVIDER: PART 1 -->
+    <section class="slide slide-divider" data-title="Part 1 · AI Basics">
+      <div class="slide-inner center">
+        <span class="part-label">Part 1</span>
+        <h2 class="mega">Introduction to AI</h2>
+        <p class="lead">Let's start with the basics — no technical background needed.</p>
+      </div>
+    </section>
+
+    <!-- 3. WHAT IS AI -->
+    <section class="slide" data-title="What is AI?">
+      <div class="slide-inner">
+        <span class="kicker">The Basics</span>
+        <h2>What is Artificial Intelligence?</h2>
+        <p class="lead">AI is software that performs tasks we normally associate with human intelligence — recognizing images, understanding language, making predictions, and creating content.</p>
+        <div class="grid grid-3">
+          <div class="card"><div class="emoji">👁️</div><h3>Perceive</h3><p>"See" photos and "hear" audio.</p></div>
+          <div class="card"><div class="emoji">💬</div><h3>Understand</h3><p>Read and write human language.</p></div>
+          <div class="card"><div class="emoji">✨</div><h3>Create</h3><p>Generate new images, video, and text.</p></div>
+        </div>
+        <p class="footnote">Today's AI doesn't "think" like a human — it finds patterns in huge amounts of data and reuses them.</p>
+      </div>
+    </section>
+
+    <!-- 4. AI / ML / GenAI nested -->
+    <section class="slide" data-title="AI → ML → GenAI">
+      <div class="slide-inner">
+        <span class="kicker">Key Vocabulary</span>
+        <h2>AI, Machine Learning &amp; Generative AI</h2>
+        <div class="nest-wrap">
+          <div class="nest nest-1">
+            <span class="nest-label">Artificial Intelligence</span>
+            <div class="nest nest-2">
+              <span class="nest-label">Machine Learning</span>
+              <div class="nest nest-3">
+                <span class="nest-label">Generative AI</span>
+                <div class="nest nest-4"><span class="nest-label">Image &amp; Video Gen</span></div>
+              </div>
+            </div>
+          </div>
+          <ul class="defs">
+            <li><b>AI</b> — the broad goal of intelligent machines.</li>
+            <li><b>Machine Learning</b> — systems that learn from data instead of being hand-coded.</li>
+            <li><b>Generative AI</b> — ML that <i>creates</i> new content.</li>
+            <li><b>Image/Video Gen</b> — our focus for this course. 🎯</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. HOW GENAI WORKS -->
+    <section class="slide" data-title="How GenAI works">
+      <div class="slide-inner">
+        <span class="kicker">Under the Hood</span>
+        <h2>How does Generative AI create things?</h2>
+        <p class="lead">Most modern image &amp; video models are <b>diffusion models</b>. The idea is surprisingly intuitive:</p>
+        <div class="steps">
+          <div class="step"><span class="step-n">1</span><div><h3>Learn from millions of examples</h3><p>The model studies huge collections of images paired with descriptions.</p></div></div>
+          <div class="step"><span class="step-n">2</span><div><h3>Start from noise</h3><p>Generation begins with a field of random static — like TV snow.</p></div></div>
+          <div class="step"><span class="step-n">3</span><div><h3>Denoise toward your prompt</h3><p>Step by step it removes noise, nudging the pixels to match your words.</p></div></div>
+          <div class="step"><span class="step-n">4</span><div><h3>A finished image appears</h3><p>After many steps, a coherent picture emerges from the chaos.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. PROMPTS -->
+    <section class="slide" data-title="The prompt">
+      <div class="slide-inner">
+        <span class="kicker">Your Main Tool</span>
+        <h2>The prompt: how you talk to AI</h2>
+        <p class="lead">A <b>prompt</b> is the instruction you give the model. Better prompts = better results.</p>
+        <div class="grid grid-2">
+          <div class="card bad"><h3>🙅 Vague</h3><p class="mono">"a dog"</p><p>Generic, unpredictable results.</p></div>
+          <div class="card good"><h3>✅ Descriptive</h3><p class="mono">"a golden retriever puppy running on a beach at sunset, warm cinematic lighting, shallow depth of field, 35mm photo"</p><p>Specific subject, setting, mood, and style.</p></div>
+        </div>
+        <p class="footnote">Think: <b>Subject + Setting + Style + Lighting + Camera/Details.</b></p>
+      </div>
+    </section>
+
+    <!-- SECTION DIVIDER: PART 2 -->
+    <section class="slide slide-divider" data-title="Part 2 · Text → Image">
+      <div class="slide-inner center">
+        <span class="part-label">Part 2</span>
+        <h2 class="mega">Text → Image</h2>
+        <p class="lead">Turning words into visuals — the first step of our video pipeline.</p>
+      </div>
+    </section>
+
+    <!-- 7. WHAT IS TEXT TO IMAGE -->
+    <section class="slide" data-title="What is text-to-image">
+      <div class="slide-inner">
+        <span class="kicker">The Concept</span>
+        <h2>What is text-to-image?</h2>
+        <p class="lead">You type a description; the AI generates an original image to match it. No camera, no stock photos, no drawing skills required.</p>
+        <div class="flow">
+          <div class="flow-box">📝<span>Your prompt</span></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-box accent">🤖<span>AI model</span></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-box">🖼️<span>New image</span></div>
+        </div>
+        <p class="footnote">These images become the <b>frames</b> we'll later animate into video.</p>
+      </div>
+    </section>
+
+    <!-- 8. TEXT TO IMAGE TOOLS -->
+    <section class="slide" data-title="Text-to-image tools">
+      <div class="slide-inner">
+        <span class="kicker">The Toolbox</span>
+        <h2>Popular text-to-image tools</h2>
+        <div class="grid grid-2">
+          <div class="card"><h3>🎨 Midjourney</h3><p>Famous for beautiful, artistic, highly stylized results. Great default look.</p></div>
+          <div class="card"><h3>⚡ Flux</h3><p>Excellent photorealism and accurate text rendering. Open and fast-moving.</p></div>
+          <div class="card"><h3>🧩 Stable Diffusion</h3><p>Open-source and customizable — run it free on your own machine.</p></div>
+          <div class="card"><h3>🌀 DALL·E / GPT Image</h3><p>Easy to use inside ChatGPT, strong at following instructions.</p></div>
+        </div>
+        <p class="footnote">Higgsfield and others also include built-in image generation, so you can stay in one place.</p>
+      </div>
+    </section>
+
+    <!-- 9. PROMPTING FOR IMAGES -->
+    <section class="slide" data-title="Image prompt recipe">
+      <div class="slide-inner">
+        <span class="kicker">Hands-On</span>
+        <h2>A reusable image-prompt recipe</h2>
+        <div class="recipe">
+          <div class="recipe-row"><span class="tag">Subject</span><p>a lone astronaut</p></div>
+          <div class="recipe-row"><span class="tag">Action / Pose</span><p>standing, looking up</p></div>
+          <div class="recipe-row"><span class="tag">Setting</span><p>on a red desert planet, two moons in the sky</p></div>
+          <div class="recipe-row"><span class="tag">Style</span><p>cinematic sci-fi, photorealistic</p></div>
+          <div class="recipe-row"><span class="tag">Lighting</span><p>golden hour, soft rim light</p></div>
+          <div class="recipe-row"><span class="tag">Camera</span><p>wide shot, 35mm, shallow depth of field</p></div>
+        </div>
+        <p class="footnote mono">Full prompt: "a lone astronaut standing, looking up, on a red desert planet with two moons, cinematic sci-fi, photorealistic, golden hour, soft rim light, wide shot, 35mm, shallow depth of field"</p>
+      </div>
+    </section>
+
+    <!-- 10. IMAGE TIPS -->
+    <section class="slide" data-title="Image tips">
+      <div class="slide-inner">
+        <span class="kicker">Pro Tips</span>
+        <h2>Getting better images</h2>
+        <div class="grid grid-2">
+          <div class="card"><div class="emoji">🔁</div><h3>Iterate</h3><p>Generate variations, then refine the prompt based on what you see.</p></div>
+          <div class="card"><div class="emoji">📐</div><h3>Pick the right aspect ratio</h3><p>16:9 for video, 9:16 for shorts/reels, 1:1 for posts.</p></div>
+          <div class="card"><div class="emoji">🚫</div><h3>Use negative prompts</h3><p>Tell it what to avoid: "no text, no extra fingers, no blur."</p></div>
+          <div class="card"><div class="emoji">🎯</div><h3>Think ahead to motion</h3><p>Leave room in the frame for the movement you'll add later.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION DIVIDER: PART 3 -->
+    <section class="slide slide-divider" data-title="Part 3 · Image → Video">
+      <div class="slide-inner center">
+        <span class="part-label">Part 3</span>
+        <h2 class="mega">Image → Video</h2>
+        <p class="lead">Now we bring those still images to life.</p>
+      </div>
+    </section>
+
+    <!-- 11. WHAT IS IMAGE TO VIDEO -->
+    <section class="slide" data-title="What is image-to-video">
+      <div class="slide-inner">
+        <span class="kicker">The Concept</span>
+        <h2>What is image-to-video?</h2>
+        <p class="lead">You give the AI a starting image (and optional instructions), and it generates a short video clip — adding motion, camera movement, and animation.</p>
+        <div class="flow">
+          <div class="flow-box">🖼️<span>Start image</span></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-box accent">🎞️<span>AI motion model</span></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-box">🎬<span>Video clip</span></div>
+        </div>
+        <p class="footnote">Most clips are a few seconds long — you stitch several together for a full video.</p>
+      </div>
+    </section>
+
+    <!-- 12. WHAT YOU CONTROL -->
+    <section class="slide" data-title="Controlling motion">
+      <div class="slide-inner">
+        <span class="kicker">Direction</span>
+        <h2>What you can control in motion</h2>
+        <div class="grid grid-3">
+          <div class="card"><div class="emoji">🎥</div><h3>Camera moves</h3><p>Zoom, pan, orbit, dolly, crane — like a real cinematographer.</p></div>
+          <div class="card"><div class="emoji">🏃</div><h3>Subject motion</h3><p>Hair blowing, walking, water flowing, clouds drifting.</p></div>
+          <div class="card"><div class="emoji">⏱️</div><h3>Duration &amp; speed</h3><p>Clip length and how fast the action unfolds.</p></div>
+          <div class="card"><div class="emoji">💪</div><h3>Motion strength</h3><p>From a subtle living-photo to dramatic, sweeping movement.</p></div>
+          <div class="card"><div class="emoji">🎭</div><h3>Style &amp; mood</h3><p>Keep it realistic or push toward stylized/animated.</p></div>
+          <div class="card"><div class="emoji">🔚</div><h3>Start &amp; end frames</h3><p>Some tools let you set where a clip begins and ends.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13. IMAGE TO VIDEO TOOLS -->
+    <section class="slide" data-title="Image-to-video tools">
+      <div class="slide-inner">
+        <span class="kicker">The Toolbox</span>
+        <h2>Popular image-to-video tools</h2>
+        <div class="grid grid-2">
+          <div class="card"><h3>🚀 Higgsfield</h3><p>Specializes in dramatic, preset <b>camera motions</b> — we'll dive in next.</p></div>
+          <div class="card"><h3>🛫 Runway</h3><p>A full creative suite (Gen-3/Gen-4) with strong editing tools.</p></div>
+          <div class="card"><h3>🎈 Pika</h3><p>Fun, fast, and beginner-friendly with playful effects.</p></div>
+          <div class="card"><h3>🐉 Kling</h3><p>Long, high-quality clips with impressive realism.</p></div>
+          <div class="card"><h3>🎬 Sora</h3><p>OpenAI's text/image-to-video model known for coherence.</p></div>
+          <div class="card"><h3>🌟 Luma Dream Machine</h3><p>Smooth, natural motion from a single image.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION DIVIDER: HIGGSFIELD -->
+    <section class="slide slide-divider divider-accent" data-title="Spotlight · Higgsfield">
+      <div class="slide-inner center">
+        <span class="part-label">Spotlight</span>
+        <h2 class="mega grad">Higgsfield</h2>
+        <p class="lead">The image-to-video tool built for cinematic camera movement.</p>
+      </div>
+    </section>
+
+    <!-- 14. WHAT IS HIGGSFIELD -->
+    <section class="slide" data-title="What is Higgsfield">
+      <div class="slide-inner">
+        <span class="kicker">Spotlight</span>
+        <h2>What is Higgsfield?</h2>
+        <p class="lead">Higgsfield is an AI platform focused on turning images into video with <b>controllable, film-style camera motion</b> and ready-made effect presets — making cinematic shots accessible to non-filmmakers.</p>
+        <div class="grid grid-3">
+          <div class="card"><div class="emoji">🎥</div><h3>Camera-first</h3><p>Built around professional camera moves, not just random motion.</p></div>
+          <div class="card"><div class="emoji">🎛️</div><h3>Presets</h3><p>One-click looks: bullet time, crash zoom, 360 orbit, and more.</p></div>
+          <div class="card"><div class="emoji">⚡</div><h3>Creator-friendly</h3><p>Designed for social video, ads, music videos, and shorts.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 15. HIGGSFIELD FEATURES -->
+    <section class="slide" data-title="Higgsfield features">
+      <div class="slide-inner">
+        <span class="kicker">Signature Features</span>
+        <h2>What makes Higgsfield stand out</h2>
+        <div class="grid grid-2">
+          <div class="card"><h3>🎬 Cinematic camera presets</h3><p>Crash zoom, bullet time, dolly, orbit, fly-through — pick a move and apply it.</p></div>
+          <div class="card"><h3>🧍 Character &amp; subject consistency</h3><p>Keep your subject looking the same across shots.</p></div>
+          <div class="card"><h3>📱 Built for short-form</h3><p>Vertical formats and effects tuned for TikTok, Reels &amp; Shorts.</p></div>
+          <div class="card"><h3>🧰 All-in-one</h3><p>Generate or upload an image, then animate — without leaving the app.</p></div>
+        </div>
+        <p class="footnote">Tools evolve fast — always check Higgsfield's site for the current feature set and pricing.</p>
+      </div>
+    </section>
+
+    <!-- 16. HIGGSFIELD WORKFLOW -->
+    <section class="slide" data-title="Using Higgsfield">
+      <div class="slide-inner">
+        <span class="kicker">Step by Step</span>
+        <h2>How to make a clip in Higgsfield</h2>
+        <div class="steps">
+          <div class="step"><span class="step-n">1</span><div><h3>Bring an image</h3><p>Upload your own or generate one from a text prompt inside the tool.</p></div></div>
+          <div class="step"><span class="step-n">2</span><div><h3>Choose a camera motion / preset</h3><p>e.g. crash zoom in, 360 orbit, or a slow dolly push.</p></div></div>
+          <div class="step"><span class="step-n">3</span><div><h3>Add a motion prompt</h3><p>Describe what should move: "hair blowing, embers rising, slow turn."</p></div></div>
+          <div class="step"><span class="step-n">4</span><div><h3>Generate &amp; review</h3><p>Render the clip, then tweak strength, duration, or preset and re-run.</p></div></div>
+          <div class="step"><span class="step-n">5</span><div><h3>Download &amp; assemble</h3><p>Export and combine clips in an editor with music and cuts.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 17. FULL WORKFLOW -->
+    <section class="slide" data-title="Full pipeline">
+      <div class="slide-inner">
+        <span class="kicker">Putting It Together</span>
+        <h2>The complete AI video pipeline</h2>
+        <div class="pipeline">
+          <div class="pipe"><span class="pipe-n">1</span><h3>💡 Idea &amp; script</h3><p>Decide your story, shots, and message.</p></div>
+          <div class="pipe"><span class="pipe-n">2</span><h3>📝 Prompt</h3><p>Write descriptive prompts per shot.</p></div>
+          <div class="pipe"><span class="pipe-n">3</span><h3>🖼️ Text → Image</h3><p>Generate a keyframe image for each shot.</p></div>
+          <div class="pipe"><span class="pipe-n">4</span><h3>🎬 Image → Video</h3><p>Animate each image (Higgsfield &amp; co.).</p></div>
+          <div class="pipe"><span class="pipe-n">5</span><h3>✂️ Edit</h3><p>Cut clips together, add audio &amp; captions.</p></div>
+        </div>
+        <p class="footnote">This same loop scales from a 15-second reel to a full music video.</p>
+      </div>
+    </section>
+
+    <!-- 18. BEST PRACTICES -->
+    <section class="slide" data-title="Best practices">
+      <div class="slide-inner">
+        <span class="kicker">Work Smarter</span>
+        <h2>Best practices for great AI video</h2>
+        <div class="grid grid-2">
+          <div class="card"><div class="emoji">📖</div><h3>Plan shots first</h3><p>A simple storyboard saves tons of generation time.</p></div>
+          <div class="card"><div class="emoji">🎞️</div><h3>Keep clips short</h3><p>3–5s clips are more reliable; cut between them for energy.</p></div>
+          <div class="card"><div class="emoji">🎚️</div><h3>Match style across shots</h3><p>Reuse lighting, palette, and lens descriptions for consistency.</p></div>
+          <div class="card"><div class="emoji">🔊</div><h3>Sound is half the magic</h3><p>Music &amp; SFX make AI footage feel intentional and polished.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 19. ETHICS -->
+    <section class="slide" data-title="Ethics & safety">
+      <div class="slide-inner">
+        <span class="kicker">Be Responsible</span>
+        <h2>Ethics &amp; responsible use</h2>
+        <div class="grid grid-2">
+          <div class="card"><div class="emoji">🏷️</div><h3>Disclose AI use</h3><p>Label AI-generated content where it matters or is required.</p></div>
+          <div class="card"><div class="emoji">🚷</div><h3>No deepfakes of real people</h3><p>Don't impersonate or mislead without consent.</p></div>
+          <div class="card"><div class="emoji">©️</div><h3>Respect copyright</h3><p>Avoid copying living artists' styles or protected characters.</p></div>
+          <div class="card"><div class="emoji">📜</div><h3>Know the licenses</h3><p>Check each tool's terms for commercial use rights.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 20. RESOURCES / NEXT STEPS -->
+    <section class="slide" data-title="Next steps">
+      <div class="slide-inner">
+        <span class="kicker">Keep Going</span>
+        <h2>Your next steps</h2>
+        <div class="grid grid-3">
+          <div class="card"><div class="emoji">🧪</div><h3>Practice</h3><p>Make one 15-second clip this week using the full pipeline.</p></div>
+          <div class="card"><div class="emoji">🗂️</div><h3>Build a prompt library</h3><p>Save prompts and presets that work for you.</p></div>
+          <div class="card"><div class="emoji">👥</div><h3>Join communities</h3><p>Learn from creators on Discord, YouTube, and X.</p></div>
+        </div>
+        <p class="footnote">Tools to explore: Midjourney · Flux · Runway · Pika · Kling · <b>Higgsfield</b></p>
+      </div>
+    </section>
+
+    <!-- 21. THANK YOU -->
+    <section class="slide slide-title" data-title="Thank you">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="slide-inner center">
+        <span class="kicker">That's a wrap 🎬</span>
+        <h1 class="mega">Now go <span class="grad">create</span>.</h1>
+        <p class="lead">You've gone from "what is AI?" to running a full text-to-image-to-video pipeline. Questions?</p>
+        <p class="hint">Press <kbd>O</kbd> to jump to any slide · <kbd>←</kbd> to review</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom navigation -->
+  <footer class="navbar">
+    <button class="nav-btn" id="prevBtn">‹ Prev</button>
+    <div class="nav-center">
+      <span class="slide-name" id="slideName">Welcome</span>
+      <span class="counter"><span id="current">1</span> / <span id="total">25</span></span>
+    </div>
+    <button class="nav-btn" id="nextBtn">Next ›</button>
+  </footer>
+
+  <!-- Overview grid -->
+  <div class="overview" id="overview">
+    <div class="overview-head">
+      <h3>All slides</h3>
+      <button class="icon-btn" id="closeOverview">✕</button>
+    </div>
+    <div class="overview-grid" id="overviewGrid"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
